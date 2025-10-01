@@ -1,4 +1,15 @@
 <?php
+# require_once "vendor/autoload.php"; Pode ser utilizado também
+require __DIR__ . "vendor/phpdotenv";
+use Dotenv\Dotenv;
+$dotenv = Dotenv:: createImmutable(__DIR__);
+$dotenv->load();
+
+$email_username = $_ENV["EMAIL_USERNAME"];
+$email_password = $_ENV["EMAIL_PASSWORD"];
+# Faz a verificação se funciona ou não
+# echo $email_username;
+# die();
 
 if ($_GET) {
   // outras rotas

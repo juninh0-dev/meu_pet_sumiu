@@ -1,7 +1,6 @@
 <?php
-require_once 'PHPMailer/PHPMailer/PHPMailer.php';
-require_once 'PHPMailer/PHPMailer/SMTP.php';
-require_once 'PHPMailer/PHPMailer/Exception.php';
+
+require_once "vendor/autoload.php";
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -13,6 +12,8 @@ function sendMail($assunto, $mensagem, $remetente, $nomeRemetente, $destino, $no
 
 $mail = new PHPMailer(true); //INICIA A CLASSE
 
+try {
+
 $mail->IsSMTP(); //Habilita envio SMTP
 $mail->SMTPAuth = true; //Ativa email autenticado
 $mail->Host = 'smtp.gmail.com'; 
@@ -20,9 +21,9 @@ $mail->Host = 'smtp.gmail.com';
 $mail->SMTPSecure = 'ssl'; // secure transfer enabled REQUIRED for GMail
 $mail->Port = 465; 
 //Substitui o 'seu_email' pelo seu email em casa
-$mail->Username = 'seu_email';
+$mail->Username = $email_username;
 //Isso aqui deixa quieto e reza pra funcionar por enquanto
-$mail->Password = 'sua_senha';
+$mail->Password = $email_password;
 /*
 HOTMAIL
 Host: smtp.live.com
@@ -48,10 +49,15 @@ $ret = $mail->Send();
 $mail->ClearAllRecipients();
 $mail->ClearAttachments();
 
-if($ret){
 	return true;
-}else{
-	return false;
- }
+
 }
+catch (Exception $e) {
+	return false;
+}
+
+}
+
+
+
 ?>

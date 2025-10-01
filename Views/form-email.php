@@ -7,7 +7,12 @@ require_once "cabecalho.php"
     <div class="container">
       <h1 style="margin-top: 60px; margin-bottom: 20px">Recuperar senha</h1>
       <div class="col-md-6 text-danger">
-        <?php echo $msg_email; ?>
+        <?php echo $msg_email;?>
+        <?php 
+        //retirar quando for possível o envio do email
+        if($link != "")
+        {
+        echo "<a href='".$link."'>Clique aqui</a>"; }?>
       </div>
       <form class="row g-3" action="#" method="post">
         <div class="col-md-6">

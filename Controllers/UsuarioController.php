@@ -121,6 +121,7 @@ class UsuarioController {
   //fim do logout
   public function forgot_password() {
     $msg = "";
+    $link = "";
     $msg_email = "Será enviado um email para a recuperação da sua senha";
     if (($_POST)) {
       if(empty($_POST["email"]))
@@ -130,14 +131,14 @@ class UsuarioController {
       else{
         //verificar se é um email de algum usuário do sistema.
         $usuario = new Usuarios(email:$_POST["email"]);
-        $usuarioDAO = new UsuariosDAO();
+        $usuarioDAO = new UsuarioDAO();
         $retorno = $usuarioDAO->valida_email($usuario);
         if(is_array($retorno)) {
           if(count($retorno) > 0) {
             //enviar um email para a pessoa recuperar a senha (os $ vem a maioria do config.php)
             $assunto = "Recuperação de senha - meu pet sumiu";
 
-            $link = "index.php?controle=UsuarioController&metodo=change-password&id=" . base64_encode(
+            $link = "http://localhost/meu_pet_sumiu/index.php?controle=UsuarioController&metodo=change_password&id=" . base64_encode(
               $retorno[0]->id_usuario
             );
 
@@ -146,25 +147,26 @@ class UsuarioController {
 
             //A internet da fatec não é capaz de enviar email, então para testar chegue em casa e substitua "seu_email" pelo (obviamente) seu email.
             //Ou roteie uma internet alheia em caso de wi-fi
-            $remetente = "seu_email";
-            $nomeRemetente = "meu-pet-sumiu";
+            $remetente = "altair.jr2006@gmail.com";
+            $nomeRemetente = "Altair Preto";
 
             $mensagem = "<h2>Senhor(a) " . $nomeDestino .  "</h2> <p>recebemos solicitação de recuperação de senha, 
             caso não tenha sido requerido por você desconsidere essa mensagem. Caso contrario clique no link abaixo para informar uma nova senha</p>" .
             "<a href='".$link."'>Clique aqui</a> <br/> <br/>
             <p>Atenciosamente<br/>" . $nomeRemetente ."</p>";
           
-            $ret = sendMail($assunto, $mensagem, $remetente, $nomeRemetente, $destino, $nomeDestino);
+            /*$ret = sendMail($assunto, $mensagem, $remetente, $nomeRemetente, $destino, $nomeDestino);
             if($ret){
               $msg_email = "Foi enviado um email de recuperação de senha, verifique";
             }
             else{
               $msg_email = "Problema no envio do email de recuperação de senha. Tente mais tarde";
             }
-          }
+            */
+          } 
           else {
             $msg = "Verifique o email informado";
-          }
+          } 
         }
         else {
           $msg = "Verifique o email informado";
@@ -172,6 +174,39 @@ class UsuarioController {
       }
     }
     require_once "Views/form-email.php";
+  }
+
+  public function change_password(){
+    $msg = array("","");
+    $erro = false;
+    if(isset($_GET["id"]))
+    {
+      $id = base64_decode($_GET["id"]);
+      if ($_POST) {
+        if(empty($_POST["senha"])){
+          $msg[0] = "Senha obrigatória.";
+          $erro = true;
+        }
+        if(empty($_POST["confirmar_senha"])){
+          $msg[1] = "Confirme a senha.";
+          $erro = true;
+        }
+        if(!$erro && $_POST["senha"] != $_POST["confirmar_senha"]){
+            $msg[0] = "Senhas não são iguais!";
+            $erro = true;
+        }
+        if(!$erro){
+          //alterar senha no BD
+          $usuario = new Usuarios(id_usuario:$_POST["id_usuario"], senha:password_hash($_POST["senha"], PASSWORD_DEFAULT));
+          $usuarioDAO = new UsuarioDAO();
+          $retorno = $usuarioDAO->change_password($usuario);
+          header("location:index.php?controle=UsuarioController&metodo=login");
+        }
+        
+      }
+      
+    }
+    require_once "Views/trocar-senha.php";
   }
 }
 

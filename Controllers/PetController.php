@@ -1,6 +1,19 @@
 <?php
 
-class ProdutoController {
+class petController {
+
+  public function inserir() {
+
+  }
+
+  public function alterar() {
+
+  }
+
+  public function mudar_situacao(){
+
+  }
+
   public function listar() {
     echo "Estou no listar do ProdutoController";
 
@@ -25,6 +38,6 @@ class ProdutoController {
     // mostrar uma visão
     require_once "Views/lista-produtos.php";
   }
-}
+} //fim
 
 ?>

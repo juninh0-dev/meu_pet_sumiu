@@ -62,6 +62,21 @@ class UsuarioDAO extends Conexao {
       return "Erro ao validar email!";
     }
   }
+      public function change_password(Usuarios $usuario){
+       $sql = "UPDATE usuarios SET senha = ? WHERE id_usuario = ?";
+       try{
+        $stm = $this->db->prepare($sql);
+        $stm->bindValue(1, $usuario->getSenha());
+        $stm->bindValue(2, $usuario->getId_usuario());
+        $stm->execute();
+        $this-> db = null;
+        return "Senha ALTERADA COM SUCESSO :)";
+       }
+       catch(PDOException $e){
+        $this->db = null;
+        return "problema na alteração da senha.";       
+       }   
+      }
 }
 
 ?>
