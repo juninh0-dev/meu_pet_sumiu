@@ -17,6 +17,20 @@
             private string $situacao = "",
             private Usuarios $usuario = new Usuarios()
             ) {}
+
+            // Getter para nome
+            public function getNome(): string {
+                return $this->nome;
+            }
+
+            // Setter para nome
+            public function setNome(string $nome): void {
+                $this->nome = $nome;
+            }
+            public function getNome(){
+                return $this->nome;
+            }
+            //Copiar do bardelli
     }
 
 ?>

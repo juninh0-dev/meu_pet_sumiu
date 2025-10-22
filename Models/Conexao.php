@@ -7,7 +7,7 @@ abstract class Conexao {
     $parametros = "mysql:host=localhost;dbname=meupetsumiu;charset=utf8mb4";
 
     try {
-      $this->db = new PDO($parametros, "root", "");
+      $this->db = new PDO($parametros, $db_username, $db_password);
     }
     catch (PDOException $e) {
       echo $e->getMessage();
