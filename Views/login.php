@@ -24,11 +24,11 @@ require_once "cabecalho.php"
         <div class="col-md-6 text-danger">
           <?php echo $msg[1]; ?>
         </div>
-        <div class="col-12">
+        <div class="d-flex align-items-center gap-4">
           <button type="submit" class="btn btn-primary">Enviar</button>
+          <a href="index.php?controle=UsuarioController&metodo=esqueci_senha" class="text-primary">Esqueci minha senha</a>
         </div>
       </form>
-      <a href="index.php?controle=UsuarioController&metodo=forgot_password">Esqueci minha senha</a>
     </div>
   </div>
 </body>
